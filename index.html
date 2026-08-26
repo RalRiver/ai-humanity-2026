@@ -178,15 +178,35 @@
   }
   .slot .body{flex:1;min-width:0}
   .slot .name{font-weight:650;font-size:15.5px;line-height:1.35}
+  .slot .name strong{font-weight:inherit}
   .slot .blurb{font-size:14px;color:var(--ink-soft);margin-top:5px}
+  .slot .wopt{
+    margin-top:7px;padding-left:11px;border-left:3px solid var(--gold);
+    font-size:14px;line-height:1.35;
+  }
+  .slot .wopt strong{display:block;font-weight:650;color:var(--ink)}
+  .slot .wopt .wroom{
+    display:block;font-style:normal;font-size:12.5px;color:var(--ink-soft);margin-top:1px;
+  }
+  .slot .wopt .wroom::before{content:"\1F4CD  ";font-size:10px}
+  .slot .wopt .wnote{
+    display:block;font-style:italic;font-size:12.5px;color:var(--ink-soft);margin-top:2px;
+  }
+  .slot .wopt span{font-size:13px;color:var(--slate);font-weight:600}
+
+  .slot .aud{font-size:13px;color:var(--ink-soft);font-style:italic;margin-top:5px}
+
+  .slot .where{font-size:13px;color:var(--ink-soft);margin-top:4px}
+  .slot .where::before{content:"\1F4CD  ";font-size:11px}
   .slot .who{font-size:13px;color:var(--slate);font-weight:600;margin-top:6px}
   .slot.break{opacity:.72}
   .slot.break .name{font-weight:550;font-size:14.5px}
   .tag{
-    display:inline-block;margin-top:8px;font-size:11px;font-weight:700;
+    display:inline-block;margin-top:6px;margin-bottom:2px;font-size:11px;font-weight:700;
     letter-spacing:.05em;text-transform:uppercase;
     background:#E7EDF4;color:var(--ink-soft);padding:3px 9px;border-radius:99px;
   }
+  .slot .body > .tag:first-child{margin-top:0;margin-bottom:5px}
   .tag.plenary{background:var(--navy);color:var(--gold)}
   .tag.workshop{background:#F4EEDF;color:var(--gold-deep)}
 
@@ -222,8 +242,24 @@
   }
   .wcard .wtop{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--gold-deep)}
   .wcard .wtitle{font-weight:650;font-size:15px;margin-top:3px}
+  .wcard .wwhere{font-size:13px;color:var(--ink-soft);margin-top:4px}
+  .wcard .wwhere::before{content:"\1F4CD  ";font-size:11px}
   .wcard .wwho{font-size:13px;color:var(--slate);font-weight:600;margin-top:4px}
   .wcard .wdesc{font-size:13.5px;color:var(--ink-soft);margin-top:6px}
+  .wcard .wtopics{margin-top:9px}
+  .wcard .wtopics .wtlabel{
+    font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+    color:var(--gold-deep);margin-bottom:5px;
+  }
+  .wcard .wtopics ul{margin:0;padding:0;list-style:none}
+  .wcard .wtopics li{
+    font-size:13.5px;color:var(--ink-soft);line-height:1.45;
+    padding:2px 0 2px 16px;position:relative;
+  }
+  .wcard .wtopics li::before{
+    content:"";position:absolute;left:2px;top:.72em;
+    width:5px;height:5px;border-radius:50%;background:var(--gold);
+  }
 
   /* ---------- Info rows ---------- */
   .rows{background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden}
@@ -255,15 +291,6 @@
     color:var(--blue);text-decoration:none;border-bottom:1px solid var(--line);
   }
   .profile::after{content:" \2197";color:var(--gold-deep)}
-  .ask{
-    display:inline-block;margin-top:9px;font-size:12px;font-weight:700;
-    letter-spacing:.03em;text-decoration:none;
-    color:var(--navy);background:#F4EEDF;border:1px solid var(--gold);
-    padding:5px 11px;border-radius:99px;
-  }
-  .ask::before{content:"\1F4AC  ";font-size:11px}
-  .ask:active{background:var(--gold);color:#fff}
-  .wcard .ask{margin-top:10px}
 
   /* Q&A session list */
   .qlist{background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:14px}
@@ -336,7 +363,7 @@
     <div class="h-eyebrow">Cashmere Presbyterian Church</div>
     <div class="h-title">AI <span>&amp;</span> Humanity Conference 2026</div>
     <div class="h-sub">Ethics, Faith &amp; Human Flourishing</div>
-    <div class="h-meta">Fri 28 – Sat 29 August 2026 &middot; Christchurch</div>
+    <div class="h-meta">Friday 28 August – Saturday 29 August 2026 &middot; Christchurch</div>
   </div>
 </header>
 
@@ -364,7 +391,7 @@
     </div>
 
     <div class="note">
-      <strong>Please note:</strong> sessions at this conference will be recorded.
+      <strong>Please note:</strong> sessions at this conference will be recorded and made available afterwards. The workshops are recorded too, so you can watch the one you did not attend.
     </div>
 
     <div class="note">
@@ -379,135 +406,146 @@
     <!-- Friday -->
     <div class="day on" id="d-fri">
       <div class="card" style="padding:8px 16px">
-        <div class="slot break">
+        <div class="slot">
           <div class="time">5:30 PM</div>
-          <div class="body"><div class="name">Registration &amp; Welcome</div>
-            <div class="blurb">Tea, coffee and light nibbles on arrival.</div></div>
+          <div class="body"><div class="name"><strong>Registration &amp; welcome</strong></div></div>
         </div>
         <div class="slot">
           <div class="time">6:00 PM</div>
           <div class="body"><div class="name">Welcome &amp; Karakia</div>
+            <div class="where">Church Auditorium</div>
             <div class="who">Conference Host / Local Minister</div></div>
         </div>
         <div class="slot">
           <div class="time">6:15 PM</div>
           <div class="body">
-            <div class="name">Artificial Intelligence &amp; Us? Exploring the AI landscape around us</div>
-            <div class="blurb">What do we mean when we talk about AI? How did we get to where we are? What might the future hold?</div>
+            <div class="name">Plenary 1 &middot; Artificial intelligence &amp; us? Exploring the AI landscape around us</div>
+            <div class="where">Church Auditorium</div>
+            <div class="blurb"><em>What do we mean when we talk about AI? How did we get to where we are? What might the future hold?</em></div>
             <div class="who">Stephen Garner</div>
-            <span class="tag plenary">Plenary 1 &middot; General audience</span>
-          <a class="ask" href="https://forms.cloud.microsoft/r/dG7FCfpgeu" target="_blank" rel="noopener">Ask a question</a>
+            <div class="aud">[For a General Audience]</div>
           </div>
         </div>
         <div class="slot">
           <div class="time">7:00 PM</div>
           <div class="body"><div class="name">Q&amp;A — open floor questions</div>
-            <div class="who">Stephen Garner, Matthew Galloway &amp; Emma Humphrey</div>
-            <a class="ask" href="https://forms.cloud.microsoft/r/dG7FCfpgeu" target="_blank" rel="noopener">Ask a question</a></div>
+            <div class="where">Church Auditorium</div>
+            <div class="who">Stephen Garner, Matthew Galloway &amp; Emma Humphrey</div></div>
         </div>
         <div class="slot">
           <div class="time">7:40 PM</div>
           <div class="body">
-            <div class="name">AI &amp; Being Human?</div>
-            <div class="blurb">A reflection on AI and being human, and what it might mean to live in a world with AI.</div>
+            <div class="name">Plenary 2 &middot; AI &amp; being human?</div>
+            <div class="where">Church Auditorium</div>
+            <div class="blurb"><em>A reflection on AI and being human, and what it might mean to live in a world with AI.</em></div>
             <div class="who">Stephen Garner</div>
-            <span class="tag plenary">Plenary 2 &middot; Includes theological reflection</span>
-          <a class="ask" href="https://forms.cloud.microsoft/r/dG7FCfpgeu" target="_blank" rel="noopener">Ask a question</a>
+            <div class="aud">[For a General Audience including theological reflection]</div>
           </div>
         </div>
-        <div class="slot break">
+        <div class="slot">
           <div class="time">8:30 PM</div>
-          <div class="body"><div class="name">Open Discussion &amp; Networking</div>
-            <div class="blurb">Light supper provided.</div></div>
+          <div class="body"><div class="name"><strong>Open discussion &amp; networking</strong></div>
+            <div class="blurb">Light supper provided.</div>
+            <div class="where">Served in the Rata Lounge</div></div>
         </div>
-        <div class="slot break">
+        <div class="slot">
           <div class="time">9:00 PM</div>
-          <div class="body"><div class="name">Evening session ends</div></div>
+          <div class="body"><div class="name"><strong>Evening session ends</strong></div></div>
         </div>
       </div>
 
       <h2 class="section">Refreshments — Friday</h2>
       <div class="card">
-        <p>Tea, coffee and light nibbles at registration. Light supper at 8:30 PM.</p>
+        <p>Light supper at 8:30 PM.</p>
       </div>
     </div>
 
     <!-- Saturday -->
     <div class="day" id="d-sat">
       <div class="card" style="padding:8px 16px">
-        <div class="slot break">
+        <div class="slot">
           <div class="time">8:30 AM</div>
-          <div class="body"><div class="name">Doors open</div>
-            <div class="blurb">Morning tea and coffee on arrival.</div></div>
+          <div class="body"><div class="name"><strong>Doors open</strong></div>
+            <div class="blurb">Morning tea and coffee on arrival.</div>
+            <div class="where">Served in the Rata Lounge</div></div>
         </div>
         <div class="slot">
           <div class="time">9:00 AM</div>
-          <div class="body"><div class="name">Welcome &amp; Opening Reflection</div></div>
+          <div class="body"><div class="name">Welcome &amp; opening reflection</div>
+            <div class="where">Church Auditorium</div></div>
         </div>
         <div class="slot">
           <div class="time">9:15 AM</div>
           <div class="body">
-            <div class="name">Tell me a story…</div>
-            <div class="blurb">The stories we tell about AI meet the reality of AI in the everyday world. Where are the gaps between the two, and how does that shape our hope for and experience of AI?</div>
+            <div class="name">Plenary 3 &middot; Tell me a story…</div>
+            <div class="where">Church Auditorium</div>
+            <div class="blurb"><em>The stories we tell about AI meet the reality of AI in the everyday world. Where are the gaps between the two, and how does that shape our hope for and experience of AI?</em></div>
             <div class="who">Matthew Galloway</div>
-            <span class="tag plenary">Plenary 3 &middot; General audience</span>
-          <a class="ask" href="https://forms.cloud.microsoft/r/dG7FCfpgeu" target="_blank" rel="noopener">Ask a question</a>
+            <div class="aud">[For a General Audience]</div>
           </div>
         </div>
-        <div class="slot break">
+        <div class="slot">
           <div class="time">10:00 AM</div>
-          <div class="body"><div class="name">Morning tea — 30 minutes</div></div>
+          <div class="body"><div class="name"><strong>Morning tea — 30 minutes</strong></div>
+            <div class="where">Served in the Rata Lounge</div></div>
         </div>
         <div class="slot">
           <div class="time">10:30 AM</div>
           <div class="body"><div class="name">Workshops — Session A</div>
             <div class="blurb">Choose one on the day.</div>
-            <span class="tag workshop">See Workshops tab</span></div>
+            <div class="wopt"><strong>A1 — AI self defence</strong><em class="wroom">Rata Lounge</em><em class="wnote">Practical self-defence against AI harms: CV bias, health-platform data, code control, information passed to third parties, cybersecurity, job insecurity, environmental harms, deepfakes and facial recognition.</em><span>Emma Humphrey</span></div>
+            <div class="wopt"><strong>A2 — AI and the spiritual life</strong><em class="wroom">Church Auditorium</em><em class="wnote">Facilitated discussion for those wanting to explore the spiritual and ethical dimensions of AI.</em><span>Stephen Garner</span></div>
+            <span class="tag workshop">Choose one</span></div>
         </div>
         <div class="slot">
           <div class="time">11:30 AM</div>
           <div class="body"><div class="name">Workshops — Session B</div>
             <div class="blurb">Choose one on the day.</div>
-            <span class="tag workshop">See Workshops tab</span></div>
+            <div class="wopt"><strong>B1 — AI for learning and research</strong><em class="wroom">Rata Lounge</em><em class="wnote">AI literacy versus digital literacy, why it matters for educators, and a framework for supporting educators in the age of AI.</em><span>Kathryn MacCallum</span></div>
+            <div class="wopt"><strong>B2 — Using AI well: a process to help you</strong><em class="wroom">Church Auditorium</em><em class="wnote">Facilitated discussion about a values-led process for negotiating your use of AI.</em><span>Stephen Garner</span></div>
+            <span class="tag workshop">Choose one</span></div>
         </div>
-        <div class="slot break">
+        <div class="slot">
           <div class="time">12:30 PM</div>
-          <div class="body"><div class="name">Lunch</div>
-            <div class="blurb">Catered.</div></div>
+          <div class="body"><div class="name"><strong>Lunch</strong></div>
+            <div class="blurb">Catered.</div>
+            <div class="where">Served in the Rata Lounge</div></div>
         </div>
         <div class="slot">
           <div class="time">1:30 PM</div>
           <div class="body">
             <div class="name">Panel Q&amp;A</div>
+            <div class="where">Church Auditorium</div>
             <div class="blurb">Structured panel with attendee questions collected throughout the day, covering a range of topics and issues.</div>
             <div class="who">Matthew Galloway, Stephen Garner &amp; Kathryn MacCallum + Conference host</div>
-            <span class="tag plenary">Includes theological reflection</span>
-          <a class="ask" href="https://forms.cloud.microsoft/r/dG7FCfpgeu" target="_blank" rel="noopener">Ask a question</a>
+            <div class="aud">[For a General Audience including theological reflection]</div>
           </div>
         </div>
-        <div class="slot break">
+        <div class="slot">
           <div class="time">2:30 PM</div>
-          <div class="body"><div class="name">Afternoon tea</div></div>
+          <div class="body"><div class="name"><strong>Afternoon tea</strong></div>
+            <div class="where">Served in the Rata Lounge</div></div>
         </div>
         <div class="slot">
           <div class="time">3:00 PM</div>
           <div class="body">
-            <div class="name">Drawing the AI threads together</div>
-            <div class="blurb">Bringing the themes from plenaries 1–3 together and offering some thoughts on going forward from here.</div>
+            <div class="name">Plenary 4 &middot; Drawing the AI threads together</div>
+            <div class="where">Church Auditorium</div>
+            <div class="blurb"><em>Bringing the themes from plenaries 1–3 together and offering some thoughts on going forward from here.</em></div>
             <div class="who">Matthew Galloway &amp; Stephen Garner</div>
-            <span class="tag plenary">Plenary 4 &middot; Includes theological reflection</span>
-          <a class="ask" href="https://forms.cloud.microsoft/r/dG7FCfpgeu" target="_blank" rel="noopener">Ask a question</a>
+            <div class="aud">[For a General Audience including theological reflection]</div>
           </div>
         </div>
         <div class="slot">
           <div class="time">3:45 PM</div>
-          <div class="body"><div class="name">Closing Reflections</div>
+          <div class="body"><div class="name">Closing reflections</div>
+            <div class="where">Church Auditorium</div>
             <div class="blurb">Summary of key takeaways, next steps, resource list distributed.</div>
             <div class="who">Conference Host</div></div>
         </div>
-        <div class="slot break">
+        <div class="slot">
           <div class="time">4:00 PM</div>
-          <div class="body"><div class="name">Conference closes</div></div>
+          <div class="body"><div class="name"><strong>Conference closes</strong></div></div>
         </div>
       </div>
 
@@ -526,19 +564,6 @@
       <div class="pillar"><div class="p-ico">&#10013;</div><div class="p-txt">Faith &amp; Wisdom</div></div>
       <div class="pillar"><div class="p-ico">&#128101;</div><div class="p-txt">Human Flourishing</div></div>
       <div class="pillar"><div class="p-ico">&#9825;</div><div class="p-txt">Community &amp; Hope</div></div>
-    </div>
-
-    <h2 class="section">About the conference</h2>
-    <div class="card">
-      <p>A one-and-a-half-day public gathering designed to inform, equip and inspire a general audience about artificial intelligence — its rapid developments, its practical applications, and its deeper implications for our lives, communities and humanity itself.</p>
-      <p>Hosted by Cashmere Presbyterian Church, and explicitly welcoming all people regardless of faith background.</p>
-      <ul class="tidy">
-        <li>Demystify AI for everyday people — what it is, how it works, where it is headed</li>
-        <li>Provide practical tools and skills to engage AI confidently in personal and professional life</li>
-        <li>Explore the ethical, social and human dimensions of AI — including perspectives from both faith and non-faith traditions</li>
-        <li>Create a safe, curious and collegial space for honest conversation about threats and opportunities</li>
-        <li>Connect Christchurch and Canterbury people with leading New Zealand voices on AI</li>
-      </ul>
     </div>
   </aside>
 
@@ -622,7 +647,7 @@
 <!-- ============ WORKSHOPS ============ -->
 <section class="view" id="v-workshops">
   <div class="note">
-    <strong>You choose your workshops on the day</strong> — no need to book ahead.
+    <strong>Choose your workshops on the day</strong> — no need to book ahead.
     Optional: bring your own device.
   </div>
 
@@ -631,15 +656,29 @@
     <div class="wcard">
       <div class="wtop">Workshop A1</div>
       <div class="wtitle">AI Self Defence</div>
+      <div class="wwhere">Rata Lounge</div>
       <div class="wwho">Emma Humphrey</div>
-      <a class="ask" href="https://forms.cloud.microsoft/r/dG7FCfpgeu" target="_blank" rel="noopener">Ask a question</a>
+      <div class="wtopics">
+        <div class="wtlabel">What we&rsquo;ll cover</div>
+        <ul>
+          <li>CV Bias</li>
+          <li>Data on health platforms</li>
+          <li>Code control</li>
+          <li>Information to third parties</li>
+          <li>Cybersecurity</li>
+          <li>Job insecurity</li>
+          <li>Environmental harms</li>
+          <li>Deepfakes</li>
+          <li>Facial recognition software</li>
+        </ul>
+      </div>
     </div>
     <div class="wcard">
       <div class="wtop">Workshop A2</div>
       <div class="wtitle">AI and the Spiritual Life</div>
-      <div class="wwho">Stephen Garner</div>
+      <div class="wwhere">Church Auditorium</div>
       <div class="wdesc">Facilitated discussion for those wanting to explore the spiritual and ethical dimensions of AI.</div>
-      <a class="ask" href="https://forms.cloud.microsoft/r/dG7FCfpgeu" target="_blank" rel="noopener">Ask a question</a>
+      <div class="wwho">Stephen Garner</div>
     </div>
   </div>
 
@@ -648,124 +687,24 @@
     <div class="wcard">
       <div class="wtop">Workshop B1</div>
       <div class="wtitle">AI for Learning and Research</div>
+      <div class="wwhere">Rata Lounge</div>
       <div class="wwho">Kathryn MacCallum</div>
-      <a class="ask" href="https://forms.cloud.microsoft/r/dG7FCfpgeu" target="_blank" rel="noopener">Ask a question</a>
+      <div class="wtopics">
+        <div class="wtlabel">What we&rsquo;ll cover</div>
+        <ul>
+          <li>AI literacy vs digital literacy</li>
+          <li>Why it matters for educators</li>
+          <li>Framework for supporting educators in age of AI</li>
+        </ul>
+      </div>
     </div>
     <div class="wcard">
       <div class="wtop">Workshop B2</div>
       <div class="wtitle">Using AI well: A process to help you</div>
-      <div class="wwho">Stephen Garner</div>
+      <div class="wwhere">Church Auditorium</div>
       <div class="wdesc">Facilitated discussion about a values-led process for negotiating your own use of AI.</div>
-      <a class="ask" href="https://forms.cloud.microsoft/r/dG7FCfpgeu" target="_blank" rel="noopener">Ask a question</a>
+      <div class="wwho">Stephen Garner</div>
     </div>
-  </div>
-</section>
-
-<!-- ============ YOUR NEEDS ============ -->
-<section class="view" id="v-needs">
-  <h2 class="section">Dietary &amp; accessibility requirements</h2>
-
-  <div class="card">
-    <p>Meals and refreshments are provided across both days, and we want the venue to work for everyone.</p>
-    <p>Please let us know about any dietary needs, allergies, mobility requirements, or other access needs so we can prepare properly.</p>
-    <p style="color:var(--ink-soft);font-size:14px">It only takes a minute, and the earlier we know, the better we can plan with our caterer and venue team.</p>
-  </div>
-
-  <!-- REPLACE the href below with your Microsoft Forms link -->
-  <a class="btn" href="https://forms.cloud.microsoft/r/C74vXBE3xJ" target="_blank" rel="noopener">
-    Open the requirements form
-  </a>
-
-  <div class="note" style="margin-top:14px">
-    <strong>Please submit by Sunday 24 August</strong> so our caterer can accommodate your requirements.
-  </div>
-
-  <h2 class="section">What we'll ask</h2>
-  <div class="card">
-    <ul class="tidy" style="margin-top:0">
-      <li>Your name and email</li>
-      <li>Which day(s) you're attending</li>
-      <li>Dietary requirements (vegetarian, vegan, gluten free, dairy free, halal, other)</li>
-      <li>Allergies</li>
-      <li>Assistance required</li>
-      <li>Anything else that would help you to participate and enjoy the conference</li>
-    </ul>
-  </div>
-
-  <h2 class="section">Access at the venue</h2>
-  <div class="rows">
-    <div class="row"><div class="k">Step-free entry</div><div class="v">Yes</div></div>
-    <div class="row"><div class="k">Accessible toilet</div><div class="v">Yes</div></div>
-  </div>
-
-  <h2 class="section">Questions?</h2>
-  <a class="btn secondary" href="mailto:office@cashmerechurch.org.nz?subject=AI%20%26%20Humanity%20Conference%20%E2%80%94%20requirements%20query">
-    Email office@cashmerechurch.org.nz
-  </a>
-  <a class="btn secondary" href="tel:+6433327129">
-    Phone (03) 332 7129
-  </a>
-  <p style="font-size:13px;color:var(--ink-soft);margin:10px 2px 0">
-    If the email button doesn't open your mail app, our email address is
-    <strong>office@cashmerechurch.org.nz</strong>.
-  </p>
-</section>
-
-<!-- ============ QUESTIONS ============ -->
-<section class="view" id="v-questions">
-  <div class="note">
-    <strong>Ask the speakers anything.</strong> Questions can be sent in before the conference or
-    during it, right up to the session itself. They're collected and put to the speakers in the
-    Q&amp;A and panel sessions.
-  </div>
-
-  <a class="btn" href="https://forms.cloud.microsoft/r/dG7FCfpgeu" target="_blank" rel="noopener">Ask a question</a>
-
-  <h2 class="section">Or choose a session</h2>
-  <div class="qlist">
-    <div class="qday">Friday 28 August</div>
-    <div class="qrow"><div class="qwhen">6:15 PM</div>
-      <div class="qwhat">Plenary 1 — Artificial Intelligence &amp; Us?<small>Stephen Garner</small></div>
-      <a class="ask" href="https://forms.cloud.microsoft/r/dG7FCfpgeu" target="_blank" rel="noopener">Ask</a></div>
-    <div class="qrow"><div class="qwhen">7:00 PM</div>
-      <div class="qwhat">Q&amp;A — open floor<small>Garner, Galloway &amp; Humphrey</small></div>
-      <a class="ask" href="https://forms.cloud.microsoft/r/dG7FCfpgeu" target="_blank" rel="noopener">Ask</a></div>
-    <div class="qrow"><div class="qwhen">7:40 PM</div>
-      <div class="qwhat">Plenary 2 — AI &amp; Being Human?<small>Stephen Garner</small></div>
-      <a class="ask" href="https://forms.cloud.microsoft/r/dG7FCfpgeu" target="_blank" rel="noopener">Ask</a></div>
-
-    <div class="qday">Saturday 29 August</div>
-    <div class="qrow"><div class="qwhen">9:15 AM</div>
-      <div class="qwhat">Plenary 3 — Tell me a story…<small>Matthew Galloway</small></div>
-      <a class="ask" href="https://forms.cloud.microsoft/r/dG7FCfpgeu" target="_blank" rel="noopener">Ask</a></div>
-    <div class="qrow"><div class="qwhen">10:30 AM</div>
-      <div class="qwhat">Workshop A1 — AI Self Defence<small>Emma Humphrey</small></div>
-      <a class="ask" href="https://forms.cloud.microsoft/r/dG7FCfpgeu" target="_blank" rel="noopener">Ask</a></div>
-    <div class="qrow"><div class="qwhen">10:30 AM</div>
-      <div class="qwhat">Workshop A2 — AI and the Spiritual Life<small>Stephen Garner</small></div>
-      <a class="ask" href="https://forms.cloud.microsoft/r/dG7FCfpgeu" target="_blank" rel="noopener">Ask</a></div>
-    <div class="qrow"><div class="qwhen">11:30 AM</div>
-      <div class="qwhat">Workshop B1 — AI for Learning and Research<small>Kathryn MacCallum</small></div>
-      <a class="ask" href="https://forms.cloud.microsoft/r/dG7FCfpgeu" target="_blank" rel="noopener">Ask</a></div>
-    <div class="qrow"><div class="qwhen">11:30 AM</div>
-      <div class="qwhat">Workshop B2 — Using AI well<small>Stephen Garner</small></div>
-      <a class="ask" href="https://forms.cloud.microsoft/r/dG7FCfpgeu" target="_blank" rel="noopener">Ask</a></div>
-    <div class="qrow"><div class="qwhen">1:30 PM</div>
-      <div class="qwhat">Panel Q&amp;A<small>Galloway, Garner &amp; MacCallum</small></div>
-      <a class="ask" href="https://forms.cloud.microsoft/r/dG7FCfpgeu" target="_blank" rel="noopener">Ask</a></div>
-    <div class="qrow"><div class="qwhen">3:00 PM</div>
-      <div class="qwhat">Plenary 4 — Drawing the AI threads together<small>Galloway &amp; Garner</small></div>
-      <a class="ask" href="https://forms.cloud.microsoft/r/dG7FCfpgeu" target="_blank" rel="noopener">Ask</a></div>
-  </div>
-
-  <h2 class="section">How it works</h2>
-  <div class="card">
-    <ul class="tidy" style="margin-top:0">
-      <li>Say which session your question is for, so it reaches the right speaker.</li>
-      <li>Questions are welcome from now until the session ends.</li>
-      <li>Giving your name is optional — you can ask anonymously.</li>
-      <li>We'll get through as many as time allows, and group similar questions together.</li>
-    </ul>
   </div>
 </section>
 
@@ -792,6 +731,17 @@
     Show the church in Maps
   </a>
 
+  <h2 class="section">Venue plan</h2>
+  <figure class="mapfig">
+    <a href="venue-plan.jpg" target="_blank" rel="noopener">
+      <picture>
+        <source srcset="venue-plan.webp" type="image/webp">
+        <img src="venue-plan.jpg" alt="Venue plan showing the Church Auditorium, Rata Lounge, foyer, toilets and entrances, with the Friday and Saturday programmes">
+      </picture>
+    </a>
+    <figcaption>Tap the plan to open it full size.</figcaption>
+  </figure>
+
   <h2 class="section">Parking</h2>
   <div class="note">
     <strong>Parking is very limited.</strong> Please allow extra time and be prepared to park
@@ -803,9 +753,8 @@
       <img src="map-parking.jpg" alt="Map showing the reserved no-parking frontage on MacMillan Avenue outside Cashmere Presbyterian Church">
     </picture>
     <figcaption>
-      The areas shown in red are reserved parking — the church frontage on MacMillan Avenue
-      and the short road directly in front of the church. The blue arrow shows the walk to the
-      Hackthorne Road bus stop.
+      The red strips are reserved parking, directly outside the church on that side of the road
+      only. The blue arrow shows the walk to the Hackthorne Road bus stop.
     </figcaption>
   </figure>
   <h2 class="section">Coming by bus</h2>
@@ -837,11 +786,10 @@
     <div class="row"><div class="k">Parking</div><div class="v">Very limited — see the parking map above. The church frontage is reserved.</div></div>
     <div class="row"><div class="k">Public transport</div><div class="v">Metro <strong>Route 1 (Blue Line)</strong> to Cashmere, about every 30 minutes.<br>Nearest stop: <strong>Hackthorne Road</strong> — about a 15-minute walk.<br>Last bus from Cashmere: 7:34 PM weekdays, 7:04 PM Saturday.</div></div>
     <div class="row"><div class="k">Wi-Fi</div><div class="v todo">To confirm — network name and password</div></div>
-    <div class="row"><div class="k">Toilets</div><div class="v">Please see the sign in the foyer</div></div>
-    <div class="row"><div class="k">Rooms</div><div class="v todo">To confirm — which rooms host which workshops</div></div>
-    <div class="row"><div class="k">On-the-day contact</div><div class="v todo">To confirm — name and mobile number</div></div>
+    <div class="row"><div class="k">Toilets</div><div class="v">Off the foyer</div></div>
+    <div class="row"><div class="k">Rooms</div><div class="v">Plenaries, the Q&amp;A and the panel are in the <strong>Church Auditorium</strong>, along with workshops <strong>A2</strong> and <strong>B2</strong>.<br>Workshops <strong>A1</strong> and <strong>B1</strong>, and all refreshments, are in the <strong>Rata Lounge</strong>.</div></div>
     <div class="row"><div class="k">First aid</div><div class="v">Please visit the Welcome Desk</div></div>
-    <div class="row"><div class="k">Recording</div><div class="v">Sessions will be recorded.</div></div>
+    <div class="row"><div class="k">Recording</div><div class="v">Sessions will be recorded and will be made available after the conference. The workshops are recorded too, so you can watch the one you did not attend.</div></div>
     <div class="row"><div class="k">What to bring</div><div class="v">Optional: your own device for workshops</div></div>
   </div>
 
@@ -873,7 +821,7 @@
     <a href="tel:+6433327129">(03) 332 7129</a> &nbsp;·&nbsp;
     <a href="mailto:office@cashmerechurch.org.nz">office@cashmerechurch.org.nz</a><br>
     <a href="https://www.cashmerechurch.org.nz/" target="_blank" rel="noopener">cashmerechurch.org.nz</a><br>
-    <span style="display:inline-block;margin-top:10px">Sessions will be recorded.</span><br>
+    <span style="display:inline-block;margin-top:10px">Sessions and workshops will be recorded and made available after the conference.</span><br>
     <span style="display:inline-block;margin-top:4px">This app was developed using AI.</span>
   </footer>
 
@@ -890,14 +838,6 @@
   <button data-view="v-workshops">
     <svg viewBox="0 0 24 24"><path d="M4 6.5h16M4 12h16M4 17.5h10"/></svg>
     Workshops
-  </button>
-  <button data-view="v-needs">
-    <svg viewBox="0 0 24 24"><path d="M6 3.5h9l4 4v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-16a1 1 0 0 1 1-1Z"/><path d="M14 3.5V8h4.5M8.5 13.5l1.7 1.7 3.3-3.4"/></svg>
-    Requirements
-  </button>
-  <button data-view="v-questions">
-    <svg viewBox="0 0 24 24"><path d="M20.5 12c0 4-3.8 7-8.5 7a9.8 9.8 0 0 1-2.6-.35L4.5 20.5l1.2-3.6A6.7 6.7 0 0 1 3.5 12c0-4 3.8-7 8.5-7s8.5 3 8.5 7Z"/><path d="M9.6 9.6a2.4 2.4 0 0 1 4.7.7c0 1.6-2.3 1.9-2.3 3.2M12 16.3v.05"/></svg>
-    Q&amp;A
   </button>
   <button data-view="v-venue">
     <svg viewBox="0 0 24 24"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>
